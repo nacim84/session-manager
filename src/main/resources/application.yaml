@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:h2:file:./data/session-manager;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: classpath:schema.sql
+
+# Configuration JWT
+jwt:
+  secret: mySecretKey12345678901234567890123456789012345678901234567890
+  expiration: 3600 # 1 heure en secondes
